@@ -1,11 +1,12 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-/*
- * Tailwind v4: design tokens are registered via @theme.
- * These become both Tailwind utility values AND CSS custom properties in :root.
- * Font from next/font/google is wired via @theme inline below.
- */
+@custom-variant dark (&:is(.dark *));
 
+/* ═══════════════════════════════════════════════════════
+   INFOVET DESIGN SYSTEM — Tokens via Tailwind v4 @theme
+   ═══════════════════════════════════════════════════════ */
 @theme {
   /* ── COLORS: Primary (Verde Veterinário) ── */
   --color-primary-50:  #C8FAD6;
@@ -45,7 +46,6 @@
   /* ── COLORS: Surfaces ── */
   --color-bg:            #F4F6F8;
   --color-surface:       #FFFFFF;
-  --color-border:        #F0F2F4;
   --color-border-medium: #DFE3E8;
 
   /* ── COLORS: Text roles ── */
@@ -54,11 +54,11 @@
   --color-text-disabled:  #919EAB;
   --color-text-inverse:   #FFFFFF;
 
-  /* ── TYPOGRAPHY: Font sizes (px converted to rem, base 16px) ── */
+  /* ── TYPOGRAPHY: Font sizes (rem, 16px base) ── */
   --text-2xs:  0.6875rem;  /* 11px */
   --text-xs:   0.75rem;    /* 12px */
   --text-sm:   0.8125rem;  /* 13px */
-  --text-base: 0.875rem;   /* 14px — body default */
+  --text-base: 0.875rem;   /* 14px */
   --text-md:   0.875rem;   /* 14px alias */
   --text-lg:   1rem;       /* 16px */
   --text-xl:   1.125rem;   /* 18px */
@@ -79,16 +79,6 @@
   --tracking-wide:    0.5px;
   --tracking-wider:   0.08em;
 
-  /* ── BORDER RADIUS ── */
-  --radius-xs:   0.25rem;   /* 4px */
-  --radius-sm:   0.375rem;  /* 6px */
-  --radius-md:   0.5rem;    /* 8px */
-  --radius-lg:   0.75rem;   /* 12px */
-  --radius-xl:   0.875rem;  /* 14px */
-  --radius-2xl:  1rem;      /* 16px */
-  --radius-3xl:  1.25rem;   /* 20px */
-  --radius-full: 9999px;
-
   /* ── SHADOWS ── */
   --shadow-sm:   0 1px 2px rgba(145,158,171,0.16);
   --shadow-card: 0 0 2px rgba(145,158,171,0.08), 0 12px 24px -4px rgba(145,158,171,0.12);
@@ -104,16 +94,100 @@
   --z-sidebar:  1300;
 }
 
-/* next/font/google injects --font-public-sans at runtime; @theme inline resolves it */
+/* Maps shadcn semantic CSS vars → Tailwind utilities.
+   Font fixed: next/font injects --font-public-sans at runtime. */
 @theme inline {
-  --font-sans: var(--font-public-sans);
+  --font-sans:    var(--font-public-sans);
+  --font-heading: var(--font-public-sans);
+
+  /* shadcn semantic color system */
+  --color-background:               var(--background);
+  --color-foreground:               var(--foreground);
+  --color-card:                     var(--card);
+  --color-card-foreground:          var(--card-foreground);
+  --color-popover:                  var(--popover);
+  --color-popover-foreground:       var(--popover-foreground);
+  --color-primary:                  var(--primary);
+  --color-primary-foreground:       var(--primary-foreground);
+  --color-secondary:                var(--secondary);
+  --color-secondary-foreground:     var(--secondary-foreground);
+  --color-muted:                    var(--muted);
+  --color-muted-foreground:         var(--muted-foreground);
+  --color-accent:                   var(--accent);
+  --color-accent-foreground:        var(--accent-foreground);
+  --color-destructive:              var(--destructive);
+  --color-border:                   var(--border);
+  --color-input:                    var(--input);
+  --color-ring:                     var(--ring);
+  --color-chart-1:                  var(--chart-1);
+  --color-chart-2:                  var(--chart-2);
+  --color-chart-3:                  var(--chart-3);
+  --color-chart-4:                  var(--chart-4);
+  --color-chart-5:                  var(--chart-5);
+  --color-sidebar:                  var(--sidebar);
+  --color-sidebar-foreground:       var(--sidebar-foreground);
+  --color-sidebar-primary:          var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:           var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border:           var(--sidebar-border);
+  --color-sidebar-ring:             var(--sidebar-ring);
 }
 
-/* ── TRANSITIONS (not a Tailwind namespace — raw CSS vars) ── */
+/* Exact design system radii — overrides shadcn's calc(var(--radius)*N) defaults */
+@theme {
+  --radius-xs:   0.25rem;   /* 4px  */
+  --radius-sm:   0.375rem;  /* 6px  */
+  --radius-md:   0.5rem;    /* 8px  */
+  --radius-lg:   0.75rem;   /* 12px */
+  --radius-xl:   0.875rem;  /* 14px */
+  --radius-2xl:  1rem;      /* 16px */
+  --radius-3xl:  1.25rem;   /* 20px */
+  --radius-full: 9999px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SHADCN SEMANTIC TOKENS — remapeados para o design system
+   ═══════════════════════════════════════════════════════ */
 :root {
+  /* Transitions (fora do namespace Tailwind) */
   --transition-fast:   all 0.15s ease;
   --transition-normal: all 0.2s ease;
   --transition-slow:   all 0.3s cubic-bezier(.4, 0, .2, 1);
+
+  /* Shadcn component vars → Infovet DS */
+  --background:                  #F4F6F8;   /* color-bg       */
+  --foreground:                  #1C252E;   /* text-primary   */
+  --card:                        #FFFFFF;   /* color-surface  */
+  --card-foreground:             #1C252E;
+  --popover:                     #FFFFFF;
+  --popover-foreground:          #1C252E;
+  --primary:                     #00A76F;   /* primary-500    */
+  --primary-foreground:          #FFFFFF;
+  --secondary:                   #D8FBDE;   /* primary-100    */
+  --secondary-foreground:        #007867;   /* primary-600    */
+  --muted:                       #F4F6F8;   /* grey-200       */
+  --muted-foreground:            #637381;   /* text-secondary */
+  --accent:                      #D8FBDE;   /* primary-100    */
+  --accent-foreground:           #007867;   /* primary-600    */
+  --destructive:                 #FF5630;   /* color-error    */
+  --border:                      #F0F2F4;   /* color-border   */
+  --input:                       #DFE3E8;   /* border-medium  */
+  --ring:                        #00A76F;   /* primary-500    */
+  --radius:                      0.5rem;    /* 8px base       */
+  --chart-1:                     #00A76F;
+  --chart-2:                     #1565C0;
+  --chart-3:                     #FFAB00;
+  --chart-4:                     #FF5630;
+  --chart-5:                     #7635DC;
+  --sidebar:                     #FFFFFF;
+  --sidebar-foreground:          #1C252E;
+  --sidebar-primary:             #00A76F;
+  --sidebar-primary-foreground:  #FFFFFF;
+  --sidebar-accent:              #D8FBDE;
+  --sidebar-accent-foreground:   #007867;
+  --sidebar-border:              #F0F2F4;
+  --sidebar-ring:                #00A76F;
 }
 
 /* ── BASE STYLES ── */
@@ -152,27 +226,24 @@ h3 {
   line-height: var(--leading-snug);
 }
 
-h4 {
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
+h4 { font-size: var(--text-xl);  font-weight: 600; }
+h5 { font-size: var(--text-lg);  font-weight: 600; }
+h6 { font-size: var(--text-base); font-weight: 600; }
 
-h5 {
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
-h6 {
-  font-size: var(--text-base);
-  font-weight: 600;
-}
-
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
+::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-thumb {
   background: var(--color-grey-400);
   border-radius: 3px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
